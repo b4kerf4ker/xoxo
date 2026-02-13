@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Be My Valentine?(go na pivo)</title>
+    <title>Be My Valentine?</title>
     <style>
         body {
             display: flex;
@@ -11,7 +11,7 @@
             align-items: center;
             height: 100vh;
             margin: 0;
-            background-color: #fce4ec; /* Ніжно-рожевий фон */
+            background-color: #fce4ec; /* Рожевий фон */
             font-family: 'Arial', sans-serif;
             overflow: hidden; /* Щоб кнопка не розтягувала сторінку скролом */
         }
@@ -20,18 +20,23 @@
             text-align: center;
             position: relative;
             z-index: 1;
+            width: 100%;
         }
 
+        /* Стиль для картинки */
         img {
             max-width: 300px;
+            height: auto;
             border-radius: 15px;
             margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
         h1 {
             color: #d81b60;
             margin-bottom: 30px;
-            font-size: 2rem;
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
         }
 
         .buttons {
@@ -39,22 +44,24 @@
             justify-content: center;
             gap: 20px;
             align-items: center;
-            flex-wrap: wrap;
+            flex-wrap: wrap; /* Щоб кнопки переносились, якщо YES стане гігантською */
         }
 
         button {
             padding: 15px 30px;
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             border: none;
-            border-radius: 10px;
+            border-radius: 50px; /* Кругліші кнопки */
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease; /* Плавна анімація */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
         }
 
         #yesBtn {
             background-color: #4caf50;
             color: white;
             font-weight: bold;
+            z-index: 10; /* Кнопка YES завжди зверху */
         }
 
         #noBtn {
@@ -63,8 +70,8 @@
             font-weight: bold;
         }
 
-        /* Ефект при наведенні (опціонально) */
-        #yesBtn:hover { background-color: #45a049; }
+        /* Ефект при наведенні */
+        #yesBtn:hover { background-color: #45a049; transform: scale(1.05); }
         #noBtn:hover { background-color: #d32f2f; }
 
     </style>
@@ -72,13 +79,13 @@
 <body>
 
     <div class="container">
-        <img id="mainImage" src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Cute Gif">
+        <img id="mainImage" src="https://cdn.myportfolio.com/d2f7b7384b3e2c33990cc4eef88bf12b/c07ace86-0b91-47f6-8766-d575d8cace2d_rw_600.gif?h=4b8d2ca8860e8cd22543309f7a0fe778" alt="Cute Gif">
         
-        <h1 id="question">Will you be my Valentine?(go na pivo)</h1>
+        <h1 id="question">Будеш моєю Валентинкою?(Го на піво:>)</h1>
 
         <div class="buttons">
-            <button id="yesBtn">Yes</button>
-            <button id="noBtn">No</button>
+            <button id="yesBtn">YES</button>
+            <button id="noBtn">NO</button>
         </div>
     </div>
 
@@ -88,57 +95,74 @@
         const question = document.getElementById('question');
         const mainImage = document.getElementById('mainImage');
 
-        let fontSize = 1.2; // Початковий розмір шрифту в rem
-        let padding = 15;   // Початковий padding
+        // Початкові параметри кнопки YES
+        let fontSize = 1.5; 
+        let paddingVertical = 15;
+        let paddingHorizontal = 30;
 
-        // Фрази, які будуть з'являтися на кнопці "No"
+        // Список фраз для кнопки NO
         const noTexts = [
-            "No", 
-            "Та не гани", 
-            "Точно? Піво вкусне", 
-            "Нема що думати", 
-            "ПІВА", 
-            "Я буду плакати...", 
-            "0.5л... ;(", 
-            "Та пж бля",
-            "nuh uh"
-            "нєа"
-            "сасі"
-            "жми бля yes"
-            "заїбеш"
-            "сучка"
-            "<---yes" 
-            "67"
-            "даваі бля"
+            "Нє",
+            "Ти шо гониш?",
+            "Та жми YES, заїбеш!",
+            "Бу бу бу",
+            "Жми, бля!",
+            "Піва вкусне",
+            "Не випробовуй мої нерви",
+            "Абідна ля",
+            "Ну будь ласка!",
+            "Це незаконно!",
+            "Ще один клік і бан",
+            "Ти знущаєшся?",
+            "В мене вже депресія",
+            "Пожалій код, він плаче",
+            "Ну нажми вже YES",
+            "Я не відстану, ти ж знаєш",
+            "Тисни",
+            "В тебе немає вибору",
+            "Заїбеш альоу",
+            "Ну всьо, я пішов...",
+            "Наїбав:)",
+            "Рука не болить?",
+            "А совість?",
+            "ТІЛЬКИ YES!" 
         ];
-        
+
         let clickCount = 0;
 
         noBtn.addEventListener('click', () => {
-            // 1. Збільшуємо кнопку Yes
-            fontSize += 1.5; // На скільки росте шрифт
-            padding += 10;   // На скільки росте кнопка
+            clickCount++;
+
+            // 1. Агресивно збільшуємо кнопку YES
+            fontSize += 1.5;           // Шрифт росте швидко
+            paddingVertical += 10;     // Висота кнопки
+            paddingHorizontal += 20;   // Ширина кнопки
             
             yesBtn.style.fontSize = `${fontSize}rem`;
-            yesBtn.style.padding = `${padding}px ${padding * 2}px`;
+            yesBtn.style.padding = `${paddingVertical}px ${paddingHorizontal}px`;
 
-            // 2. Змінюємо текст на кнопці No (щоб було веселіше)
-            clickCount++;
+            // 2. Міняємо текст на кнопці NO
             if (clickCount < noTexts.length) {
                 noBtn.innerText = noTexts[clickCount];
             } else {
-                noBtn.innerText = "Тільки YES!";
+                // Якщо фрази закінчились - ховаємо кнопку NO повністю
+                noBtn.style.display = "none";
+                question.innerText = "Ну тепер точно YES :)";
             }
         });
 
         yesBtn.addEventListener('click', () => {
-            // Що стається, коли натиснули Yes
-            question.innerText = "SUUUIII ❤️";
-            // Можна замінити гіфку на радісну
-            mainImage.src = "https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif"; 
+            // Фінал: коли натиснула YES
+            question.innerText = "SUUUUUUUIIII";
             
-            // Ховаємо кнопки
+            // Ставимо радісну гіфку
+            mainImage.src = "https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUybzI2NXhwOWJxZ3B1OGF2NnpxeHN6Ym14Zmp6cHRnN2ZkZTlha3ExdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/R312C3MEVg4SCYAber/giphy-downsized.gif"; 
+            
+            // Ховаємо кнопки, щоб було красиво
             document.querySelector('.buttons').style.display = 'none';
+            
+            // Запускаємо конфетті (простий ефект фону)
+            document.body.style.backgroundColor = "#ffcdd2";
         });
     </script>
 
